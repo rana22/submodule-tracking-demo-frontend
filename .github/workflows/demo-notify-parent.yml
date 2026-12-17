@@ -1,0 +1,16 @@
+name: Demo notify parent
+
+on:
+  pull_request_target:
+    types: [closed]
+    branches: [demo/base]
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    if: github.event.pull_request.merged && github.event.pull_request.head.ref == 'demo/FEATURE-1' && github.event.pull_request.head.repo.full_name == github.repository
+    uses: rana22/monorepo-workflow/.github/workflows/record-child-merge.yml@demo/integration-base
+    secrets:
+      SYNC_APP_KEY: ${{ secrets.SYNC_APP_KEY }}
